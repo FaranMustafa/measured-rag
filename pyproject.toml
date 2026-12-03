@@ -1,0 +1,61 @@
+[project]
+name = "raglab"
+version = "0.1.0"
+description = "Retrieval-augmented generation with measured retrieval: embeddings, BM25, hybrid fusion, reranking, and an evaluation harness on BEIR."
+readme = "README.md"
+authors = [
+    { name = "Syed Faran Mustafa", email = "fmustafa044@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "bm25s>=0.3.17",
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "pgvector>=0.5.1",
+    "psycopg[binary]>=3.3.9",
+    "pyarrow>=26.0.1",
+    "pydantic>=2.14.4",
+    "pystemmer>=3.1.0",
+    "pyyaml>=6.0.4",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.15.0",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[project.scripts]
+raglab = "raglab:main"
+
+[build-system]
+requires = ["uv_build>=0.11.26,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ranx>=0.3.21",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore::SyntaxWarning:ranx.*",
+    "ignore::numba.core.errors.NumbaTypeSafetyWarning",
+]
+
+# CI runs on Linux: use CPU-only torch wheels there instead of the multi-GB CUDA build.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

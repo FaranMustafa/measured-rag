@@ -1,0 +1,6 @@
+name: scifact-dense-e5-base
+description: Dense retrieval, e5-base-v2 (110M params, 768-d), exact search
+dataset: scifact
+retriever:
+  type: dense
+  embedder: intfloat/e5-base-v2

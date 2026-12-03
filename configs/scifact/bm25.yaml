@@ -1,0 +1,5 @@
+name: scifact-bm25
+description: Lexical baseline (BM25, stemmed, stopwords removed)
+dataset: scifact
+retriever:
+  type: bm25

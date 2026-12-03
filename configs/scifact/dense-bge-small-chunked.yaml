@@ -1,0 +1,10 @@
+name: scifact-dense-bge-small-w100
+description: bge-small over 100-word chunks (20 overlap) instead of whole abstracts, MaxP to documents
+dataset: scifact
+chunking:
+  strategy: fixed
+  size: 100
+  overlap: 20
+retriever:
+  type: dense
+  embedder: BAAI/bge-small-en-v1.5

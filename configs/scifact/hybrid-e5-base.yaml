@@ -1,0 +1,8 @@
+name: scifact-hybrid-e5-base
+description: BM25 + e5-base-v2 fused with reciprocal rank fusion (k=60, 100 candidates each)
+dataset: scifact
+retriever:
+  type: hybrid
+  embedder: intfloat/e5-base-v2
+  rrf_k: 60
+  candidates: 100

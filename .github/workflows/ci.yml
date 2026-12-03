@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: raglab
+          POSTGRES_PASSWORD: raglab
+          POSTGRES_DB: raglab
+        ports: ["5442:5432"]
+        options: >-
+          --health-cmd "pg_isready -U raglab" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - name: Unit + pgvector integration tests
+        run: uv run pytest -q
+
+  retrieval-gate:
+    # Fails the build if retrieval quality on BEIR SciFact regresses below the gate.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            data
+            ~/.cache/huggingface
+          key: retrieval-${{ hashFiles('configs/ci/*.yaml', 'src/raglab/chunking.py') }}
+      - run: uv sync --locked
+      - run: uv run raglab eval configs/ci/*.yaml --out ci-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retrieval-gate-results
+          path: ci-results/

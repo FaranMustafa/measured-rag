@@ -1,0 +1,8 @@
+name: scifact-hybrid-bge-small
+description: BM25 + bge-small fused with reciprocal rank fusion (k=60, 100 candidates each)
+dataset: scifact
+retriever:
+  type: hybrid
+  embedder: BAAI/bge-small-en-v1.5
+  rrf_k: 60
+  candidates: 100

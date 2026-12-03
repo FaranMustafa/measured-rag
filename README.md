@@ -1,0 +1,160 @@
+# rag-eval-lab
+
+A retrieval-augmented generation pipeline built around one question: **how much does each
+piece actually help?** Embedding model, hybrid search, chunking and the vector index are each
+an experiment config. Every config is scored against human relevance labels from BEIR, and
+the gaps between them are tested for statistical significance before anything is claimed.
+
+- **Retrieval:** BM25 (bm25s, stemmed), dense embeddings (sentence-transformers), hybrid with
+  reciprocal rank fusion
+- **Vector store:** Postgres + pgvector with an HNSW index, or exact in-memory search as the
+  reference
+- **Evaluation:** nDCG@k, Recall@k, MRR@k, Precision@k, written out by hand and cross-checked
+  against `ranx`; per-query latency; a paired randomization test between any two runs
+- **CI:** unit and pgvector integration tests, plus a retrieval regression gate that fails the
+  build if nDCG@10 on SciFact drops
+- **API:** FastAPI `/search` over any experiment config
+
+Reranking and answer generation are the next phases (see [Roadmap](#roadmap)).
+
+## Results: BEIR SciFact
+
+SciFact: 5,183 scientific abstracts and 300 expert-written test claims, each labelled with the
+abstracts that support or refute it. All numbers come from `results/*.json`, produced by
+`raglab eval`. Latency is wall-clock per query on an Apple M4 Pro, including query
+embedding. The best value in each column is in bold.
+
+<!-- results:start -->
+**scifact** (5,183 documents, 300 test queries)
+
+| Experiment | Retriever | ndcg@10 | recall@10 | recall@100 | mrr@10 | p50 ms | p95 ms |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `scifact-bm25` | bm25 | 0.686 | 0.819 | 0.913 | 0.649 | 0.2 | 0.2 |
+| `scifact-dense-bge-small` | dense:BAAI/bge-small-en-v1.5 | 0.713 | 0.836 | 0.942 | 0.682 | 7.4 | 8.3 |
+| `scifact-dense-bge-small-hnsw` | dense:BAAI/bge-small-en-v1.5:hnsw | 0.713 | 0.836 | 0.945 | 0.682 | 17.1 | 20.8 |
+| `scifact-dense-e5-base` | dense:intfloat/e5-base-v2 | 0.719 | 0.846 | 0.963 | 0.684 | 9.7 | 21.5 |
+| `scifact-dense-bge-small-w100` | dense:BAAI/bge-small-en-v1.5 | 0.723 | 0.828 | 0.938 | 0.694 | 8.0 | 12.9 |
+| `scifact-hybrid-bge-small` | hybrid(bm25+dense:BAAI/bge-small-en-v1.5) | 0.724 | 0.855 | **0.965** | 0.688 | 8.0 | 8.8 |
+| `scifact-hybrid-e5-base` | hybrid(bm25+dense:intfloat/e5-base-v2) | **0.740** | **0.870** | 0.963 | **0.708** | 10.0 | 11.6 |
+<!-- results:end -->
+
+### What the numbers say
+
+Paired randomization test, 10,000 permutations, α = 0.05 (`raglab compare a.json b.json`):
+
+| Comparison | Δ nDCG@10 | p | Better / worse / tied queries |
+|---|---:|---:|---|
+| BM25 → hybrid (e5-base) | +0.054 | 0.0001 | 76 / 20 / 204 |
+| BM25 → hybrid (bge-small) | +0.037 | 0.0003 | 70 / 23 / 207 |
+| BM25 → dense (bge-small) | +0.026 | 0.094 | 70 / 49 / 181 |
+| dense → hybrid (e5-base) | +0.021 | 0.079 | 63 / 39 / 198 |
+| dense → hybrid (bge-small) | +0.011 | 0.294 | 55 / 36 / 209 |
+| bge-small → e5-base (dense) | +0.007 | 0.595 | 53 / 48 / 199 |
+| whole abstracts → 100-word chunks (bge-small) | +0.011 | 0.226 | 41 / 34 / 225 |
+
+1. **Hybrid search is the only change that clearly beats BM25.** Both hybrid configs are
+   significantly better on nDCG@10 and Recall@100. Dense retrieval alone wins more queries
+   than it loses against BM25 (70 to 49), but with 300 queries the +0.026 gap is not
+   significant. The two retrievers fail on different queries, and fusion keeps the best of
+   each: BM25 → hybrid improves 70 queries and hurts only 23.
+2. **A 3× larger embedding model is not a significant win.** e5-base (110M parameters,
+   768-d) against bge-small (33M, 384-d): +0.007 nDCG@10, p = 0.6. The larger model costs
+   more latency and twice the index memory for a gain this test cannot distinguish from noise.
+3. **Chunking barely matters here**, because SciFact abstracts (~200 words) already fit in
+   one embedding. It should matter on long documents; that is what the domain-corpus phase
+   tests.
+4. **HNSW loses nothing measurable at this size.** pgvector's HNSW index (m=16,
+   ef_construction=64, ef_search=100) returns the same top-10 as brute-force search for 295 of
+   300 queries (99.8% overlap) and the same nDCG@10. On 5k vectors, brute force in process is
+   faster than a database round trip (7.4 vs 17.1 ms p50, including ~7 ms of query
+   embedding). The index starts to pay off at much larger collections.
+5. **BM25 is a strong baseline.** 0.686 here, against 0.665 for the Elasticsearch BM25 in the
+   BEIR paper (differences come from tokenisation, stemming and parameters).
+
+### A bug the evaluation caught
+
+The first HNSW run matched brute force *exactly*, and its latency looked wrong. `EXPLAIN`
+showed Postgres was running a sequential scan and sort: on small tables its cost model
+prefers that to the HNSW index, so "approximate search" was silently exact. The store now
+runs `ANALYZE` after bulk loads, disables seq scans for its own session (`force_index`), and
+an integration test asserts the query plan goes through the index. A second test pins down
+the default planner behaviour that caused it.
+
+## How it works
+
+```
+corpus ──chunk──► chunks ──embed (cached on disk)──► pgvector HNSW / in-memory matrix
+                     └─────────tokenize + stem────► BM25 index
+
+query ──► BM25 top-100 ─┐
+      └─► dense top-100 ┴─► reciprocal rank fusion ─► chunks ─► best chunk per document ─► top-k
+```
+
+- **Query and passage prefixes.** Retrieval models are trained with prefixes (`query: ` /
+  `passage: ` for e5, an instruction for bge queries). Leaving them out silently costs
+  accuracy, so each model's prefixes live in one table in `embeddings.py`.
+- **Reciprocal rank fusion** (Cormack et al., 2009) combines rankings by `Σ 1/(60 + rank)`,
+  so BM25 scores (unbounded) and cosine similarities never need calibrating against each
+  other.
+- **Chunks to documents.** Retrieval runs on chunks; BEIR judges documents, so each document
+  takes the rank of its best chunk (MaxP).
+- **Metrics** follow trec_eval definitions (linear-gain nDCG with the ideal ranking built from
+  *all* judged documents; unanswered queries score 0). `tests/test_metrics.py` checks every
+  metric against `ranx` on random runs.
+- **Significance.** `raglab compare` runs a paired randomization test (Smucker et al., 2007)
+  and reports how many queries got better, worse or stayed the same. An average gain can hide
+  a regression on a large set of queries.
+
+## Run it
+
+```bash
+uv sync
+docker compose up -d                                  # Postgres + pgvector on localhost:5442
+uv run pytest -q                                      # pgvector tests skip if no database
+uv run raglab eval configs/scifact/*.yaml             # downloads SciFact + models on first run
+uv run raglab report --readme README.md               # regenerate the table above
+uv run raglab compare results/scifact-bm25.json results/scifact-hybrid-e5-base.json
+uv run raglab search configs/scifact/hybrid-e5-base.yaml "vitamin D and bone fractures"
+RAGLAB_CONFIG=configs/scifact/hybrid-e5-base.yaml uv run uvicorn raglab.service:app
+```
+
+An experiment is a YAML file:
+
+```yaml
+name: scifact-hybrid-e5-base
+dataset: scifact            # any BEIR dataset name
+chunking: {strategy: none}  # or {strategy: fixed, size: 100, overlap: 20}
+retriever:
+  type: hybrid              # bm25 | dense | hybrid
+  embedder: intfloat/e5-base-v2
+  store: memory             # memory (exact) | pgvector (HNSW)
+  rrf_k: 60
+gate: {ndcg@10: 0.73}       # optional: exit non-zero below this
+```
+
+## Layout
+
+```
+src/raglab/
+  datasets.py         BEIR download (Hugging Face mirror, original zip as fallback) and loading
+  chunking.py         whole-document and sliding-window chunking
+  embeddings.py       sentence-transformers wrapper, model prefixes, disk cache, hashing embedder
+  stores/             exact in-memory search, pgvector HNSW
+  retrievers/         BM25, dense, hybrid (RRF)
+  eval/metrics.py     nDCG / Recall / MRR / Precision
+  eval/harness.py     run a config, time each query, write results JSON, apply the gate
+  eval/compare.py     paired randomization test
+  eval/report.py      results table, spliced into this README
+  service.py          FastAPI /search
+configs/scifact/      the experiments in the table
+configs/ci/           the regression gate CI runs
+```
+
+## Roadmap
+
+- [x] Embeddings, pgvector HNSW, BM25, hybrid fusion
+- [x] Evaluation harness, significance testing, CI regression gate
+- [ ] Cross-encoder reranking (top 50 → top 5), with quality against latency per rerank depth
+- [ ] `/query`: answers with citations from Claude over the reranked context
+- [ ] Domain corpus (Django docs) with an LLM-generated, hand-verified eval set
+- [ ] Generation eval: citation accuracy and faithfulness

@@ -1,0 +1,8 @@
+# CI regression gate: fails the build if lexical retrieval quality drops.
+name: ci-scifact-bm25
+dataset: scifact
+retriever:
+  type: bm25
+gate:
+  ndcg@10: 0.675
+  recall@100: 0.90

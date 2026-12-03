@@ -1,0 +1,9 @@
+# CI regression gate for the dense + fusion path (runs bge-small on CPU in CI).
+name: ci-scifact-hybrid-bge-small
+dataset: scifact
+retriever:
+  type: hybrid
+  embedder: BAAI/bge-small-en-v1.5
+gate:
+  ndcg@10: 0.71
+  recall@100: 0.95
