@@ -1,9 +1,24 @@
-# rag-eval-lab
+# measured-rag
 
-A retrieval-augmented generation pipeline built around one question: **how much does each
-piece actually help?** Embedding model, hybrid search, chunking and the vector index are each
-an experiment config. Every config is scored against human relevance labels from BEIR, and
-the gaps between them are tested for statistical significance before anything is claimed.
+**RAG where every component has to prove it helps.**
+
+[![CI](https://github.com/FaranMustafa/measured-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/FaranMustafa/measured-rag/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
+![pgvector](https://img.shields.io/badge/vector%20store-pgvector%20HNSW-336791)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+Most RAG demos stack an embedding model, a vector database and a reranker, then eyeball a
+few answers. This repo does the opposite: each piece is an experiment, scored against human
+relevance labels, and a gain only counts if it survives a significance test. The headline so
+far: **hybrid BM25 + dense search is the only change that significantly beats BM25 on
+SciFact (+0.054 nDCG@10, p = 0.0001), while a 3x larger embedding model buys nothing
+measurable.**
+
+Useful if you are choosing an embedding model, deciding whether hybrid search or a vector
+index is worth it, or want a small, readable harness to benchmark your own retrieval
+pipeline.
+
+## What's inside
 
 - **Retrieval:** BM25 (bm25s, stemmed), dense embeddings (sentence-transformers), hybrid with
   reciprocal rank fusion
@@ -109,13 +124,14 @@ query ──► BM25 top-100 ─┐
 
 ```bash
 uv sync
+cp .env.example .env                                  # optional: every setting has a default
 docker compose up -d                                  # Postgres + pgvector on localhost:5442
 uv run pytest -q                                      # pgvector tests skip if no database
 uv run raglab eval configs/scifact/*.yaml             # downloads SciFact + models on first run
 uv run raglab report --readme README.md               # regenerate the table above
 uv run raglab compare results/scifact-bm25.json results/scifact-hybrid-e5-base.json
 uv run raglab search configs/scifact/hybrid-e5-base.yaml "vitamin D and bone fractures"
-RAGLAB_CONFIG=configs/scifact/hybrid-e5-base.yaml uv run uvicorn raglab.service:app
+uv run --env-file .env uvicorn raglab.service:app     # serves RAGLAB_CONFIG from .env
 ```
 
 An experiment is a YAML file:
@@ -158,3 +174,7 @@ configs/ci/           the regression gate CI runs
 - [ ] `/query`: answers with citations from Claude over the reranked context
 - [ ] Domain corpus (Django docs) with an LLM-generated, hand-verified eval set
 - [ ] Generation eval: citation accuracy and faithfulness
+
+## License
+
+MIT. See [LICENSE](LICENSE).
