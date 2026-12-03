@@ -1,8 +1,8 @@
-# rag-eval-lab
+# measured-rag
 
 **RAG where every component has to prove it helps.**
 
-[![CI](https://github.com/FaranMustafa/rag-eval-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/FaranMustafa/rag-eval-lab/actions/workflows/ci.yml)
+[![CI](https://github.com/FaranMustafa/measured-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/FaranMustafa/measured-rag/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 ![pgvector](https://img.shields.io/badge/vector%20store-pgvector%20HNSW-336791)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
