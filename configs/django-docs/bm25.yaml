@@ -1,0 +1,6 @@
+name: django-bm25
+description: BM25 over whole documentation sections
+dataset: django-docs
+retriever:
+  type: bm25
+metrics: [ndcg@10, recall@1, recall@10, recall@100, mrr@10]
