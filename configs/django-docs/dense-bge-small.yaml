@@ -1,0 +1,7 @@
+name: django-dense-bge-small
+description: bge-small over whole sections (long sections are truncated at 512 tokens by the model)
+dataset: django-docs
+retriever:
+  type: dense
+  embedder: BAAI/bge-small-en-v1.5
+metrics: [ndcg@10, recall@1, recall@10, recall@100, mrr@10]

@@ -1,0 +1,10 @@
+name: django-hybrid-bge-small-w200
+description: BM25 + bge-small over 200-word chunks, reciprocal rank fusion (k=60)
+dataset: django-docs
+chunking: {strategy: fixed, size: 200, overlap: 40}
+retriever:
+  type: hybrid
+  embedder: BAAI/bge-small-en-v1.5
+  rrf_k: 60
+  candidates: 100
+metrics: [ndcg@10, recall@1, recall@10, recall@100, mrr@10]

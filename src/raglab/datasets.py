@@ -70,10 +70,16 @@ def _from_zip(name: str, target: Path) -> None:
 def download_beir(name: str, root: Path = DATA_DIR) -> Path:
     """Fetch a BEIR dataset into data/beir/<name>/. No-op if already present.
 
-    Tries the Hugging Face mirror first, then the original zip.
+    Tries the Hugging Face mirror first, then the original zip. Local corpora such as
+    ``django-docs`` are built from source instead (see ``raglab.corpora``).
     """
     target = dataset_dir(name, root)
     if (target / "corpus.jsonl").exists():
+        return target
+    from raglab.corpora import LOCAL_DATASETS
+
+    if name in LOCAL_DATASETS:  # built from source, not downloaded (e.g. django-docs)
+        LOCAL_DATASETS[name](target)
         return target
     errors = []
     for source in (_from_huggingface, _from_zip):

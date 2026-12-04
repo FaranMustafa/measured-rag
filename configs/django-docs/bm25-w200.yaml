@@ -1,0 +1,7 @@
+name: django-bm25-w200
+description: BM25 over 200-word chunks (40 overlap), best chunk per section
+dataset: django-docs
+chunking: {strategy: fixed, size: 200, overlap: 40}
+retriever:
+  type: bm25
+metrics: [ndcg@10, recall@1, recall@10, recall@100, mrr@10]

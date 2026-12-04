@@ -28,7 +28,10 @@ pipeline.
   against `ranx`; per-query latency; a paired randomization test between any two runs
 - **CI:** unit and pgvector integration tests, plus a retrieval regression gate that fails the
   build if nDCG@10 on SciFact drops
-- **API:** FastAPI `/search` over any experiment config
+- **API:** FastAPI `/search` over any experiment config, and `/query`, where Claude answers
+  from the retrieved passages with citations to them
+- **Domain corpus:** the Django 6.1 documentation, split into 3,177 sections, with an
+  LLM-generated eval set that is being hand-verified
 
 Reranking and answer generation are the next phases (see [Roadmap](#roadmap)).
 
@@ -132,6 +135,10 @@ uv run raglab report --readme README.md               # regenerate the table abo
 uv run raglab compare results/scifact-bm25.json results/scifact-hybrid-e5-base.json
 uv run raglab search configs/scifact/hybrid-e5-base.yaml "vitamin D and bone fractures"
 uv run --env-file .env uvicorn raglab.service:app     # serves RAGLAB_CONFIG from .env
+curl -s localhost:8000/query -H 'content-type: application/json' \
+  -d '{"query": "does vitamin D prevent fractures?", "k": 8}'   # needs ANTHROPIC_API_KEY
+uv run python -m raglab.generation configs/scifact/hybrid-bge-small.yaml "your question"
+uv run raglab eval configs/django-docs/*.yaml --out results/django-docs   # builds the corpus
 ```
 
 An experiment is a YAML file:
@@ -148,6 +155,62 @@ retriever:
 gate: {ndcg@10: 0.73}       # optional: exit non-zero below this
 ```
 
+## Answers with citations
+
+`POST /query` retrieves the top *k* passages with the configured pipeline and asks Claude
+(`claude-opus-5-5` by default; `RAGLAB_ANSWER_MODEL` and `RAGLAB_ANSWER_EFFORT` override it)
+to answer from those passages only. The passages go to the Messages API as `search_result`
+content blocks with citations enabled, so the citations are produced by the API rather than
+parsed out of the answer text: each cited span names the passage it came from and the exact
+text it relied on, and a citation cannot point at a passage that was not in the context.
+
+```json
+{
+  "answer": "Yes. Aspirin lowers the risk of a first heart attack in adults ...",
+  "segments": [
+    {"text": "Aspirin lowers the risk of a first heart attack in adults", "citations": [
+      {"source": 1, "doc_id": "4983", "chunk_id": "4983#0", "cited_text": "..."}]}
+  ],
+  "sources": [{"number": 1, "doc_id": "4983", "title": "...", "score": 0.032, "cited": true}],
+  "model": "claude-opus-5-5", "stop_reason": "end_turn", "fell_back": false
+}
+```
+
+(The example shows the response shape; it is not a recorded answer.) The system prompt tells
+the model to say so when the passages do not contain the answer instead of filling the gap
+from memory. Requests opt in to the API's server-side refusal fallback, and `fell_back` reports
+when it was used. Without credentials, `/search` still works and `/query` returns 503. Whether
+the answers are faithful to their citations is not measured yet: that is the generation-eval
+item on the roadmap.
+
+## Domain corpus: the Django documentation
+
+SciFact abstracts are short and uniform, so chunking hardly matters there. The Django docs are
+the opposite: long reference pages, how-to guides and a tutorial, with sections from a few
+dozen words to several thousand. `raglab.corpora.django_docs` builds the corpus from the docs tree
+inside the Django 6.1.4 sdist on PyPI (pinned by SHA-256), splits every page at every
+heading, reduces reStructuredText to plain text (roles keep their visible text, `:ref:` labels
+resolve to section titles, directives become short labels) and keeps the section anchor in the
+id, so `ref/models/querysets#filter` maps to the page on docs.djangoproject.com. Release notes
+and internals are left out. The result: 3,177 sections, median 101 words, 90th percentile 330.
+It is built on first use, like a BEIR download (`raglab eval configs/django-docs/*.yaml`).
+
+The eval set lives in [`evalsets/django-docs/questions.jsonl`](evalsets/django-docs/questions.jsonl):
+one question per sampled section, the section as the single relevant document, plus the
+expected answer and the supporting sentence. `python -m raglab.corpora.evalset generate`
+samples sections (seeded, round-robin across `intro/`, `topics/`, `howto/`, `ref/` and `faq/`)
+and has Claude write a question a developer would ask, told not to copy the section's wording
+so the set does not favour BM25. The first 56 questions were written by Claude with the same
+instructions while building this phase.
+
+**Status: not yet hand-verified.** Every question starts with `verified: false`.
+`python -m raglab.corpora.evalset review` walks through them in the terminal (accept, reject,
+edit), and only accepted questions go into the `verified` qrels split. Until that review is
+done, Django numbers are provisional and stay out of the results table above. Known
+limitations: each question has one relevant section, so a different section that also answers
+it counts as a miss; and questions written by a model that has just read the section may still
+share more vocabulary with it than a real user's question would.
+
 ## Layout
 
 ```
@@ -161,7 +224,9 @@ src/raglab/
   eval/harness.py     run a config, time each query, write results JSON, apply the gate
   eval/compare.py     paired randomization test
   eval/report.py      results table, spliced into this README
-  service.py          FastAPI /search
+  service.py          FastAPI /search and /query
+  generation.py       answers with citations from Claude (search_result blocks)
+  corpora/            Django docs corpus builder, eval set generation and review
 configs/scifact/      the experiments in the table
 configs/ci/           the regression gate CI runs
 ```
@@ -171,8 +236,9 @@ configs/ci/           the regression gate CI runs
 - [x] Embeddings, pgvector HNSW, BM25, hybrid fusion
 - [x] Evaluation harness, significance testing, CI regression gate
 - [ ] Cross-encoder reranking (top 50 → top 5), with quality against latency per rerank depth
-- [ ] `/query`: answers with citations from Claude over the reranked context
-- [ ] Domain corpus (Django docs) with an LLM-generated, hand-verified eval set
+- [x] `/query`: answers with citations from Claude over the retrieved context
+- [x] Domain corpus (Django docs) with an LLM-generated eval set
+- [ ] Hand-verify the Django eval set, then run the full retriever comparison on it
 - [ ] Generation eval: citation accuracy and faithfulness
 
 ## License
