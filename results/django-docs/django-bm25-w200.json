@@ -1,0 +1,1134 @@
+{
+  "name": "django-bm25-w200",
+  "description": "BM25 over 200-word chunks (40 overlap), best chunk per section",
+  "dataset": "django-docs",
+  "retriever": "bm25",
+  "config": {
+    "name": "django-bm25-w200",
+    "description": "BM25 over 200-word chunks (40 overlap), best chunk per section",
+    "dataset": "django-docs",
+    "split": "test",
+    "chunking": {
+      "strategy": "fixed",
+      "size": 200,
+      "overlap": 40,
+      "prepend_title": true
+    },
+    "retriever": {
+      "type": "bm25",
+      "embedder": null,
+      "store": "memory",
+      "rrf_k": 60,
+      "candidates": 100,
+      "weights": null,
+      "hnsw_ef_search": 100
+    },
+    "depth": 100,
+    "metrics": [
+      "ndcg@10",
+      "recall@1",
+      "recall@10",
+      "recall@100",
+      "mrr@10"
+    ],
+    "query_limit": null,
+    "gate": {}
+  },
+  "n_queries": 56,
+  "n_documents": 3177,
+  "n_chunks": 4475,
+  "metrics": {
+    "ndcg@10": 0.6679403837952859,
+    "recall@1": 0.4642857142857143,
+    "recall@10": 0.8571428571428571,
+    "recall@100": 0.9464285714285714,
+    "mrr@10": 0.6056547619047619
+  },
+  "latency_ms": {
+    "p50": 0.21126249998815183,
+    "p95": 0.2543639999430525,
+    "mean": 0.21308874998737792
+  },
+  "build_seconds": {
+    "embed": 0.0,
+    "index": 0.3027788199999577
+  },
+  "gate": {
+    "passed": true,
+    "failures": {}
+  },
+  "per_query": {
+    "dj-0001": {
+      "ndcg@10": 0.0,
+      "recall@1": 0.0,
+      "recall@10": 0.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.0
+    },
+    "dj-0002": {
+      "ndcg@10": 0.6309297535714575,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.5
+    },
+    "dj-0003": {
+      "ndcg@10": 0.38685280723454163,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.2
+    },
+    "dj-0004": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0005": {
+      "ndcg@10": 0.6309297535714575,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.5
+    },
+    "dj-0006": {
+      "ndcg@10": 0.0,
+      "recall@1": 0.0,
+      "recall@10": 0.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.0
+    },
+    "dj-0007": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0008": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0009": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0010": {
+      "ndcg@10": 0.0,
+      "recall@1": 0.0,
+      "recall@10": 0.0,
+      "recall@100": 0.0,
+      "mrr@10": 0.0
+    },
+    "dj-0011": {
+      "ndcg@10": 0.5,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.3333333333333333
+    },
+    "dj-0012": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0013": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0014": {
+      "ndcg@10": 0.38685280723454163,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.2
+    },
+    "dj-0015": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0016": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0017": {
+      "ndcg@10": 0.0,
+      "recall@1": 0.0,
+      "recall@10": 0.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.0
+    },
+    "dj-0018": {
+      "ndcg@10": 0.38685280723454163,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.2
+    },
+    "dj-0019": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0020": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0021": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0022": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0023": {
+      "ndcg@10": 0.5,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.3333333333333333
+    },
+    "dj-0024": {
+      "ndcg@10": 0.6309297535714575,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.5
+    },
+    "dj-0025": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0026": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0027": {
+      "ndcg@10": 0.0,
+      "recall@1": 0.0,
+      "recall@10": 0.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.0
+    },
+    "dj-0028": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0029": {
+      "ndcg@10": 0.0,
+      "recall@1": 0.0,
+      "recall@10": 0.0,
+      "recall@100": 0.0,
+      "mrr@10": 0.0
+    },
+    "dj-0030": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0031": {
+      "ndcg@10": 0.38685280723454163,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.2
+    },
+    "dj-0032": {
+      "ndcg@10": 0.5,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.3333333333333333
+    },
+    "dj-0033": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0034": {
+      "ndcg@10": 0.6309297535714575,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.5
+    },
+    "dj-0035": {
+      "ndcg@10": 0.6309297535714575,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.5
+    },
+    "dj-0036": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0037": {
+      "ndcg@10": 0.6309297535714575,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.5
+    },
+    "dj-0038": {
+      "ndcg@10": 0.43067655807339306,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.25
+    },
+    "dj-0039": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0040": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0041": {
+      "ndcg@10": 0.38685280723454163,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.2
+    },
+    "dj-0042": {
+      "ndcg@10": 0.43067655807339306,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.25
+    },
+    "dj-0043": {
+      "ndcg@10": 0.6309297535714575,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.5
+    },
+    "dj-0044": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0045": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0046": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0047": {
+      "ndcg@10": 0.6309297535714575,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.5
+    },
+    "dj-0048": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0049": {
+      "ndcg@10": 0.6309297535714575,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.5
+    },
+    "dj-0050": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0051": {
+      "ndcg@10": 0.43067655807339306,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.25
+    },
+    "dj-0052": {
+      "ndcg@10": 0.5,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.3333333333333333
+    },
+    "dj-0053": {
+      "ndcg@10": 0.5,
+      "recall@1": 0.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.3333333333333333
+    },
+    "dj-0054": {
+      "ndcg@10": 0.0,
+      "recall@1": 0.0,
+      "recall@10": 0.0,
+      "recall@100": 1.0,
+      "mrr@10": 0.0
+    },
+    "dj-0055": {
+      "ndcg@10": 1.0,
+      "recall@1": 1.0,
+      "recall@10": 1.0,
+      "recall@100": 1.0,
+      "mrr@10": 1.0
+    },
+    "dj-0056": {
+      "ndcg@10": 0.0,
+      "recall@1": 0.0,
+      "recall@10": 0.0,
+      "recall@100": 0.0,
+      "mrr@10": 0.0
+    }
+  },
+  "run": {
+    "dj-0001": [
+      "topics/auth/default#how-to-log-a-user-out",
+      "topics/auth/default#all-authentication-views",
+      "topics/db/sql#performing-raw-queries",
+      "topics/forms/formsets#using-more-than-one-formset-in-a-view",
+      "intro/contributing#more-information-for-new-contributors",
+      "intro/tutorial02#database-setup",
+      "topics/logging#security-implications",
+      "howto/custom-template-tags#registering-the-tag",
+      "ref/settings#managers",
+      "topics/db/queries#queryset-and-manager-methods"
+    ],
+    "dj-0002": [
+      "howto/custom-management-commands",
+      "howto/custom-management-commands#accepting-optional-arguments",
+      "ref/django-admin#dbshell",
+      "ref/contrib/staticfiles#collectstatic",
+      "howto/legacy-databases#auto-generate-the-models",
+      "topics/db/models#using-models",
+      "howto/custom-shell",
+      "topics/testing/advanced#integration-with-coveragepy",
+      "intro/tutorial02#activating-models",
+      "howto/custom-management-commands#management-commands-and-locales"
+    ],
+    "dj-0003": [
+      "topics/i18n/translation#how-django-discovers-language-preference",
+      "topics/http/urls#how-django-processes-a-request",
+      "ref/urls#route",
+      "faq/general#django-appears-to-be-a-mvc-framework-but-you-call-the-controller-the-view-and-the-view-the-template-how-come-you-dont-use-the-standard-names",
+      "intro/overview#design-your-urls",
+      "intro/tutorial03#writing-more-views",
+      "intro/tutorial03#overview",
+      "ref/settings#append-slash",
+      "ref/views#serving-files-in-development",
+      "topics/i18n/translation#internationalization-in-url-patterns"
+    ],
+    "dj-0004": [
+      "ref/contrib/admin/actions#writing-actions",
+      "ref/contrib/admin/actions#adding-actions-to-the-modeladmin",
+      "ref/contrib/admin/actions#writing-action-functions",
+      "ref/contrib/admin/actions#actions-as-modeladmin-methods",
+      "ref/contrib/admin/actions#controlling-where-actions-are-available",
+      "ref/contrib/admin/actions",
+      "ref/contrib/admin/actions#the-action-decorator",
+      "ref/contrib/admin/actions#setting-permissions-for-actions",
+      "topics/db/examples/many_to_many",
+      "ref/contrib/admin/actions#action"
+    ],
+    "dj-0005": [
+      "topics/db/queries#filtering-on-many-to-many-relationships",
+      "topics/db/optimization#understand-cached-attributes",
+      "ref/models/querysets#select-related",
+      "topics/db/queries#filters-can-reference-fields-on-the-model",
+      "topics/db/queries#forward",
+      "topics/db/queries#copying-model-instances",
+      "topics/db/queries#saving-foreignkey-and-manytomanyfield-fields",
+      "topics/db/queries#updating-multiple-objects-at-once",
+      "ref/models/querysets#delete",
+      "topics/db/queries#lookups-that-span-relationships"
+    ],
+    "dj-0006": [
+      "ref/settings#debug-propagate-exceptions",
+      "howto/deployment/index",
+      "topics/install#install-apache-and-mod-wsgi",
+      "intro/tutorial01#the-development-server",
+      "topics/email#private-and-self-signed-smtp-server-certificates",
+      "ref/forms/widgets#telinput",
+      "topics/security#host-header-validation",
+      "ref/middleware#ssl-redirect",
+      "ref/django-admin#runserver",
+      "topics/forms/index#djangos-role-in-forms"
+    ],
+    "dj-0007": [
+      "howto/custom-template-tags#thread-safety-considerations",
+      "howto/custom-template-tags#a-quick-overview",
+      "howto/custom-template-tags#writing-the-renderer",
+      "howto/custom-template-tags#parsing-until-another-block-tag-and-saving-contents",
+      "howto/custom-template-tags#setting-a-variable-in-the-context",
+      "howto/custom-template-tags#auto-escaping-considerations",
+      "ref/migration-operations#writing-your-own",
+      "topics/http/middleware#init-get-response",
+      "ref/templates/builtins#include",
+      "topics/forms/index#reusable-form-templates"
+    ],
+    "dj-0008": [
+      "intro/tutorial04#amend-views",
+      "topics/class-based-views/mixins#an-alternative-better-solution",
+      "topics/class-based-views/mixins#detailview-working-with-a-single-django-object",
+      "ref/class-based-views/mixins-simple#templateresponsemixin",
+      "topics/forms/formsets#using-a-formset-in-views-and-templates",
+      "topics/class-based-views/mixins#avoid-anything-more-complex",
+      "topics/class-based-views/mixins#context-and-template-responses",
+      "topics/auth/default#all-authentication-views",
+      "intro/overview#design-your-templates",
+      "ref/class-based-views/flattened-index#detailview"
+    ],
+    "dj-0009": [
+      "ref/contrib/gis/geos#features",
+      "ref/contrib/gis/tutorial#create-a-new-project",
+      "ref/contrib/gis/db-api#distance-lookups",
+      "ref/contrib/gis/db-api#creating-and-saving-models-with-geometry-fields",
+      "ref/django-admin#shell",
+      "ref/contrib/gis/geos#topological-methods",
+      "ref/contrib/gis/tutorial#layermapping",
+      "ref/contrib/gis/geos#output-properties",
+      "ref/contrib/gis/db-api#geometry-lookups",
+      "ref/contrib/gis/tutorial#automatic-spatial-transformations"
+    ],
+    "dj-0010": [
+      "topics/forms/modelforms#the-save-method",
+      "topics/forms/modelforms#saving-objects-in-the-formset",
+      "topics/db/queries#forward",
+      "ref/models/relations",
+      "topics/db/queries#saving-changes-to-objects",
+      "topics/db/queries#saving-foreignkey-and-manytomanyfield-fields",
+      "ref/models/instances#auto-incrementing-primary-keys",
+      "ref/models/querysets#bulk-update",
+      "ref/signals#pre-save",
+      "topics/db/queries#updating-multiple-objects-at-once"
+    ],
+    "dj-0011": [
+      "intro/whatsnext#differences-between-versions",
+      "topics/install#installing-the-development-version",
+      "faq/install#should-i-use-the-stable-version-or-development-version",
+      "intro/contributing#creating-a-branch",
+      "intro/whatsnext#in-plain-text",
+      "intro/contributing#running-djangos-test-suite-for-the-first-time",
+      "intro/install#install-django",
+      "howto/deployment/index",
+      "ref/settings#language-cookie-path",
+      "ref/contrib/gis/install/spatialite"
+    ],
+    "dj-0012": [
+      "howto/logging#configure-a-handler",
+      "topics/logging#examples",
+      "howto/logging#configure-a-logger-mapping",
+      "howto/logging#make-a-basic-logging-call",
+      "howto/logging#configure-responsive-logging",
+      "ref/logging#default-logging-conditions",
+      "howto/logging#customize-logging-configuration",
+      "howto/error-reporting#custom-error-reports",
+      "topics/logging",
+      "howto/static-files/index#serving-static-files-during-development"
+    ],
+    "dj-0013": [
+      "ref/contrib/gis/gdal#sample-data",
+      "ref/contrib/gis/tutorial#importing-spatial-data",
+      "ref/contrib/gis/layermapping",
+      "ref/contrib/gis/gdal#overview",
+      "ref/contrib/gis/tutorial#gdal-interface",
+      "ref/contrib/gis/gdal#gdalraster",
+      "ref/contrib/gis/gdal#network-rasters",
+      "ref/contrib/gis/install/geolibs#gdal",
+      "ref/contrib/gis/gdal#using-memory-based-virtual-filesystem",
+      "ref/contrib/gis/gdal#compressed-rasters"
+    ],
+    "dj-0014": [
+      "topics/auth/default#all-authentication-views",
+      "topics/auth/default#changing-passwords",
+      "topics/http/sessions#examples",
+      "topics/auth/default#how-to-log-a-user-out",
+      "topics/auth/default#session-invalidation-on-password-change",
+      "topics/auth/default#how-to-log-a-user-in",
+      "ref/contrib/auth#login-and-logout-signals",
+      "topics/http/sessions#using-cookie-based-sessions",
+      "topics/auth/default#built-in-forms",
+      "topics/auth/passwords#password-upgrading"
+    ],
+    "dj-0015": [
+      "faq/troubleshooting#macos-permissions",
+      "faq/admin#how-do-i-limit-admin-access-so-that-objects-can-only-be-edited-by-the-users-who-created-them",
+      "ref/request-response#attributes",
+      "faq/contributing#i-submitted-a-bug-fix-several-weeks-ago-why-are-you-ignoring-my-contribution",
+      "topics/auth/default#default-permissions",
+      "topics/auth/customizing#custom-permissions",
+      "topics/install#get-your-database-running",
+      "topics/install#installing-the-development-version",
+      "intro/contributing#writing-some-tests-for-your-ticket",
+      "faq/admin#how-can-i-customize-the-functionality-of-the-admin-interface"
+    ],
+    "dj-0016": [
+      "intro/tutorial05#the-django-test-client",
+      "topics/testing/tools#making-requests",
+      "topics/testing/tools#setting-the-language",
+      "topics/testing/advanced#tests-and-multiple-host-names",
+      "ref/views#the-400-bad-request-view",
+      "ref/request-response#attributes",
+      "ref/logging#djangosecurity",
+      "topics/testing/tools#testing-asynchronous-code",
+      "topics/testing/tools#the-test-client",
+      "topics/testing/tools#overview-and-a-quick-example"
+    ],
+    "dj-0017": [
+      "ref/models/fields#datetimefield",
+      "ref/forms/fields#multivaluefield",
+      "ref/forms/widgets#multiwidget",
+      "ref/forms/fields#initial",
+      "ref/forms/widgets#datetimeinput",
+      "ref/forms/widgets#widget",
+      "ref/forms/widgets#timeinput",
+      "ref/forms/api#attributes-of-boundfield",
+      "ref/forms/widgets#dateinput",
+      "ref/models/fields#arguments"
+    ],
+    "dj-0018": [
+      "topics/http/shortcuts#redirect",
+      "ref/class-based-views/base#redirectview",
+      "ref/contrib/redirects",
+      "ref/contrib/redirects#how-it-works",
+      "topics/http/shortcuts#examples",
+      "ref/middleware#ssl-redirect",
+      "ref/request-response#httpresponse-subclasses",
+      "ref/contrib/flatpages#using-the-middleware",
+      "ref/contrib/redirects#via-the-python-api",
+      "ref/contrib/redirects#via-the-admin-interface"
+    ],
+    "dj-0019": [
+      "faq/contributing#when-and-how-might-i-remind-the-team-of-a-change-i-care-about",
+      "intro/contributing#finding-your-first-real-ticket",
+      "intro/whatsnext",
+      "howto/custom-model-fields#field-deconstruction",
+      "intro/contributing#whats-next-after-creating-a-pull-request",
+      "faq/contributing#i-submitted-a-bug-fix-several-weeks-ago-why-are-you-ignoring-my-contribution",
+      "topics/http/middleware#writing-your-own-middleware",
+      "intro/contributing#more-information-for-new-contributors",
+      "topics/class-based-views/intro#using-class-based-views",
+      "intro/whatsnext#how-the-documentation-is-organized"
+    ],
+    "dj-0020": [
+      "howto/custom-model-fields#changing-a-custom-fields-base-class",
+      "ref/models/fields#textfield",
+      "ref/forms/api#subclassing-forms",
+      "ref/unicode#models",
+      "ref/models/database-functions#concat",
+      "howto/custom-model-fields#introduction",
+      "ref/models/fields#field-api-reference",
+      "ref/models/fields#recursive",
+      "ref/models/fields#relative",
+      "ref/models/fields#charfield"
+    ],
+    "dj-0021": [
+      "intro/tutorial03#a-shortcut-render",
+      "intro/tutorial03#write-views-that-actually-do-something",
+      "ref/templates/api#using-requestcontext",
+      "topics/http/shortcuts#render",
+      "intro/overview#write-your-views",
+      "intro/overview#design-your-templates",
+      "topics/http/shortcuts#optional-arguments",
+      "topics/http/shortcuts#example",
+      "ref/templates/api#rendering-a-context",
+      "ref/contrib/admin/admindocs#view-reference"
+    ],
+    "dj-0022": [
+      "ref/models/querysets#when-querysets-are-evaluated",
+      "ref/contrib/postgres/expressions#arraysubquery-expressions",
+      "ref/models/querysets#update",
+      "topics/db/queries#querysets-are-lazy",
+      "ref/models/querysets#filter",
+      "ref/models/querysets#iexact",
+      "ref/models/expressions#f-expressions",
+      "topics/db/transactions#why-django-uses-autocommit",
+      "topics/db/queries#query-iteration",
+      "ref/models/querysets#prefetch-related"
+    ],
+    "dj-0023": [
+      "topics/testing/advanced#defining-a-test-runner",
+      "ref/django-admin#test-runner-options",
+      "topics/testing/overview#other-test-conditions",
+      "intro/tutorial05#what-are-automated-tests",
+      "ref/django-admin#check",
+      "topics/testing/advanced#methods",
+      "ref/settings#allowed-hosts",
+      "topics/testing/advanced#djangotestutils",
+      "intro/contributing#running-djangos-test-suite-for-the-first-time",
+      "topics/signing#using-the-salt-argument"
+    ],
+    "dj-0024": [
+      "topics/performance#newer-is-often-but-not-always-better",
+      "faq/install#what-python-version-should-i-use-with-django",
+      "ref/models/expressions#avoiding-race-conditions-using-f",
+      "howto/upgrade-version#required-reading",
+      "howto/upgrade-version",
+      "intro/tutorial01",
+      "topics/migrations#squashing-migrations",
+      "topics/migrations#historical-models",
+      "ref/models/expressions#f-expressions",
+      "howto/windows#colored-terminal-output"
+    ],
+    "dj-0025": [
+      "howto/custom-template-tags#writing-the-renderer",
+      "howto/custom-template-tags#a-quick-overview",
+      "ref/templates/api#variables-and-lookups",
+      "howto/custom-template-tags#thread-safety-considerations",
+      "howto/custom-template-tags#passing-template-variables-to-the-tag",
+      "howto/custom-management-commands#command-exceptions",
+      "howto/custom-model-fields#converting-values-to-python-objects",
+      "howto/custom-template-tags#parsing-until-another-block-tag-and-saving-contents",
+      "howto/custom-template-tags#auto-escaping-considerations",
+      "intro/tutorial05#tests-dont-just-identify-problems-they-prevent-them"
+    ],
+    "dj-0026": [
+      "intro/tutorial02#introducing-the-django-admin",
+      "intro/overview#a-dynamic-admin-interface-its-not-just-scaffolding-its-the-whole-house",
+      "topics/cache#controlling-cache-using-other-headers",
+      "ref/contrib/admin/index",
+      "ref/contrib/admin/index#modeladmin-objects",
+      "ref/contrib/flatpages#via-the-admin-interface",
+      "faq/admin#my-list-filter-contains-a-manytomanyfield-but-the-filter-doesnt-display",
+      "topics/i18n/translation#standard-translation",
+      "topics/db/multi-db#exposing-multiple-databases-in-djangos-admin-interface",
+      "ref/contrib/admin/index#other-topics"
+    ],
+    "dj-0027": [
+      "ref/files/file#additional-methods-on-files-attached-to-objects",
+      "ref/models/instances#auto-incrementing-primary-keys",
+      "topics/forms/modelforms#saving-objects-in-the-formset",
+      "ref/models/relations",
+      "ref/models/fields#filefield",
+      "topics/forms/modelforms#the-save-method",
+      "ref/models/querysets#defer",
+      "topics/forms/formsets#can-delete",
+      "topics/db/queries#comparing-objects",
+      "topics/signals#sending-signals"
+    ],
+    "dj-0028": [
+      "topics/testing/tools#tagging-tests",
+      "topics/testing/overview#running-tests",
+      "ref/django-admin#test-runner-options",
+      "topics/testing/advanced#integration-with-coveragepy",
+      "intro/contributing#running-djangos-test-suite-for-the-first-time",
+      "ref/settings#test-non-serialized-apps",
+      "topics/testing/overview#writing-tests",
+      "howto/upgrade-version#testing",
+      "topics/testing/overview#preserving-the-test-database",
+      "ref/django-admin#testserver"
+    ],
+    "dj-0029": [
+      "ref/models/instances#how-django-knows-to-update-vs-insert",
+      "faq/general#why-did-you-write-all-of-django-from-scratch-instead-of-using-other-python-libraries",
+      "topics/db/sql#performing-raw-queries",
+      "intro/tutorial05#what-are-automated-tests",
+      "ref/templates/api#loader-methods",
+      "faq/general#django-appears-to-be-a-mvc-framework-but-you-call-the-controller-the-view-and-the-view-the-template-how-come-you-dont-use-the-standard-names",
+      "ref/middleware#referrer-policy",
+      "howto/custom-lookups#a-transformer-example",
+      "ref/settings#csrf-trusted-origins",
+      "ref/settings#secure-proxy-ssl-header"
+    ],
+    "dj-0030": [
+      "howto/deployment/wsgi/apache-auth#authorization-with-mod-wsgi-and-django-groups",
+      "howto/deployment/wsgi/apache-auth#authentication-with-mod-wsgi",
+      "howto/deployment/wsgi/apache-auth",
+      "howto/deployment/wsgi/modwsgi#using-mod-wsgi-daemon-mode",
+      "howto/deployment/wsgi/modwsgi#serving-the-admin-files",
+      "topics/install#install-apache-and-mod-wsgi",
+      "howto/deployment/wsgi/modwsgi",
+      "howto/deployment/wsgi/modwsgi#basic-configuration",
+      "howto/deployment/wsgi/modwsgi#serving-files",
+      "howto/static-files/deployment#serving-the-site-and-your-static-files-from-the-same-server"
+    ],
+    "dj-0031": [
+      "intro/contributing#working-on-an-approved-new-feature",
+      "intro/contributing#previewing-your-changes",
+      "intro/contributing#running-your-new-test",
+      "intro/contributing#writing-some-tests-for-your-ticket",
+      "intro/contributing#writing-a-test-for-ticket-99999",
+      "intro/contributing#what-does-this-tutorial-cover",
+      "intro/contributing#writing-documentation",
+      "intro/contributing#writing-the-code-for-your-ticket",
+      "intro/contributing#getting-a-copy-of-djangos-development-version",
+      "intro/contributing#whos-this-tutorial-for"
+    ],
+    "dj-0032": [
+      "topics/email#smtp-backend",
+      "howto/mailers-migration#migrating-settings",
+      "ref/settings#email-use-tls",
+      "topics/email#configuring-email-for-development",
+      "ref/settings#email-port",
+      "ref/settings#mailers",
+      "topics/email#configuring-email",
+      "topics/email#multiple-mailers",
+      "ref/settings#email-use-ssl",
+      "ref/settings#backend-1"
+    ],
+    "dj-0033": [
+      "topics/http/sessions#enabling-sessions",
+      "ref/settings#secret-key-fallbacks",
+      "ref/request-response#attributes-set-by-middleware",
+      "topics/testing/tools#overriding-settings",
+      "topics/migrations#migration-files",
+      "topics/db/optimization#use-querysetdefer-and-only",
+      "topics/migrations#historical-models",
+      "howto/deployment/checklist#https",
+      "howto/mailers-migration#migrating-custom-email-backends",
+      "ref/templates/api#variables-and-lookups"
+    ],
+    "dj-0034": [
+      "intro/contributing#whats-next-after-creating-a-pull-request",
+      "faq/contributing#i-submitted-a-bug-fix-several-weeks-ago-why-are-you-ignoring-my-contribution",
+      "faq/contributing#im-sure-my-ticket-is-absolutely-100-perfect-can-i-mark-it-as-ready-for-checkin-myself",
+      "ref/utils#djangoutilscache",
+      "faq/help#nobody-answered-my-question-what-should-i-do",
+      "faq/contributing#but-ive-reminded-you-several-times-and-you-keep-ignoring-my-contribution",
+      "faq/contributing#when-and-how-might-i-remind-the-team-of-a-change-i-care-about",
+      "ref/class-based-views/base#view",
+      "intro/contributing#finding-your-first-real-ticket",
+      "intro/tutorial05#the-django-test-client"
+    ],
+    "dj-0035": [
+      "howto/custom-template-tags#simple-block-tags",
+      "howto/custom-template-tags#simple-tags",
+      "howto/custom-template-tags#auto-escaping-considerations",
+      "howto/custom-template-tags#setting-a-variable-in-the-context",
+      "howto/custom-template-tags#thread-safety-considerations",
+      "howto/custom-template-tags#inclusion-tags",
+      "howto/custom-template-tags#writing-the-compilation-function",
+      "howto/custom-template-tags#registering-the-tag",
+      "howto/custom-template-tags#a-quick-overview",
+      "howto/custom-template-tags#passing-template-variables-to-the-tag"
+    ],
+    "dj-0036": [
+      "intro/tutorial01#creating-the-polls-app",
+      "intro/whatsnext#differences-between-versions",
+      "howto/writing-migrations#migrating-data-between-third-party-apps",
+      "topics/migrations#migration-files",
+      "howto/custom-model-fields#what-does-a-field-class-do",
+      "intro/tutorial03#namespacing-url-names",
+      "intro/tutorial05#what-are-automated-tests",
+      "intro/reusable-apps#reusability-matters",
+      "ref/settings#secure-proxy-ssl-header",
+      "intro/reusable-apps#packaging-your-app"
+    ],
+    "dj-0037": [
+      "ref/models/instances#forcing-an-insert-or-update",
+      "ref/models/instances#how-django-knows-to-update-vs-insert",
+      "ref/models/querysets#update",
+      "ref/models/options#select-on-save",
+      "ref/models/instances#saving-objects",
+      "topics/db/queries#updating-multiple-objects-at-once",
+      "ref/models/instances#explicitly-specifying-auto-primary-key-values",
+      "howto/custom-template-tags#filters-and-auto-escaping",
+      "ref/models/fields#filefield-and-fieldfile",
+      "ref/models/querysets#bulk-create"
+    ],
+    "dj-0038": [
+      "ref/settings#app-dirs",
+      "ref/checks#templates",
+      "ref/settings#templates",
+      "topics/templates#configuration",
+      "topics/templates#built-in-backends",
+      "ref/contrib/sitemaps#installation",
+      "howto/overriding-templates#overriding-from-an-apps-template-directory",
+      "ref/templates/api#loader-types",
+      "ref/forms/renderers#templatessetting",
+      "ref/templates/api#configuring-an-engine"
+    ],
+    "dj-0039": [
+      "faq/models#how-do-i-add-database-specific-options-to-my-create-table-statements-such-as-specifying-myisam-as-the-table-type",
+      "ref/databases#savepoints",
+      "topics/db/transactions#transactions-in-mysql",
+      "ref/databases#version-support",
+      "topics/testing/tools#skipping-tests",
+      "topics/db/fixtures#compressed-fixtures",
+      "ref/databases#connecting-to-the-database",
+      "ref/databases#creating-your-tables",
+      "faq/usage#how-do-i-make-a-variable-available-to-all-my-templates",
+      "topics/testing/tools#transactiontestcase"
+    ],
+    "dj-0040": [
+      "howto/mailers-migration#solving-not-available-when-mailers-is-defined-errors",
+      "howto/mailers-migration#reusable-library-readiness",
+      "intro/tutorial08#installing-other-third-party-packages",
+      "howto/mailers-migration#updating-adminemailhandler-email-backend",
+      "howto/mailers-migration",
+      "topics/email#multiple-mailers",
+      "intro/tutorial08",
+      "intro/tutorial08#installing-django-debug-toolbar",
+      "howto/mailers-migration#migrating-settings",
+      "topics/email#third-party-backends"
+    ],
+    "dj-0041": [
+      "intro/tutorial05#we-identify-a-bug",
+      "intro/tutorial05#improving-our-view",
+      "intro/tutorial05#more-comprehensive-tests",
+      "intro/tutorial05#create-a-test-to-expose-the-bug",
+      "intro/tutorial05#fixing-the-bug",
+      "intro/tutorial05#testing-the-detailview",
+      "intro/tutorial04#write-a-minimal-form",
+      "intro/reusable-apps#packaging-your-app",
+      "intro/tutorial05#testing-our-new-view",
+      "intro/tutorial03#namespacing-url-names"
+    ],
+    "dj-0042": [
+      "ref/forms/api#output-styles",
+      "ref/forms/api#attributes-of-boundfield",
+      "ref/forms/fields#help-text",
+      "ref/forms/api#how-errors-are-displayed",
+      "topics/forms/media#css",
+      "topics/testing/tools#assertions",
+      "ref/forms/widgets#passwordinput",
+      "topics/forms/index#the-template",
+      "ref/forms/api#customizing-the-error-list-format",
+      "topics/auth/default#all-authentication-views"
+    ],
+    "dj-0043": [
+      "ref/django-admin#sqlflush",
+      "faq/models#how-can-i-see-the-raw-sql-queries-django-is-running",
+      "ref/logging#djangodbbackends",
+      "faq/models#how-do-i-add-database-specific-options-to-my-create-table-statements-such-as-specifying-myisam-as-the-table-type",
+      "ref/contrib/gis/db-api#creating-and-saving-models-with-geometry-fields",
+      "topics/db/models#executing-custom-sql",
+      "ref/django-admin#sqlsequencereset",
+      "ref/models/querysets#explain",
+      "ref/schema-editor#execute",
+      "howto/custom-management-commands#attributes"
+    ],
+    "dj-0044": [
+      "howto/overriding-templates#overriding-from-an-apps-template-directory",
+      "howto/overriding-templates#overriding-from-the-projects-templates-directory",
+      "howto/overriding-templates",
+      "howto/custom-management-commands#overriding-commands",
+      "ref/forms/renderers#jinja2",
+      "ref/contrib/admin/index#set-up-your-projects-admin-template-directories",
+      "topics/templates",
+      "howto/static-files/index#configuring-static-files",
+      "intro/tutorial01#creating-the-polls-app",
+      "intro/tutorial07#customize-the-admin-index-page"
+    ],
+    "dj-0045": [
+      "intro/tutorial04#use-generic-views-less-code-is-better",
+      "intro/tutorial04#amend-views",
+      "intro/tutorial03#namespacing-url-names",
+      "intro/reusable-apps#your-project-and-your-reusable-app",
+      "intro/tutorial04#write-a-minimal-form",
+      "intro/tutorial04#amend-urlconf",
+      "intro/tutorial05#improving-our-view",
+      "intro/tutorial01#write-your-first-view",
+      "intro/tutorial03",
+      "topics/http/urls#example-1"
+    ],
+    "dj-0046": [
+      "ref/contrib/humanize#naturaltime",
+      "ref/models/querysets#hour",
+      "ref/templates/builtins#timesince",
+      "ref/models/querysets#minute",
+      "ref/templates/builtins#date",
+      "ref/templates/builtins#timeuntil",
+      "ref/models/database-functions#datetimefield-truncation",
+      "topics/signing#verifying-timestamped-values",
+      "ref/templates/builtins#ifchanged",
+      "ref/models/database-functions#datetimefield-extracts"
+    ],
+    "dj-0047": [
+      "topics/migrations#history-consistency",
+      "topics/db/multi-db#database-routers",
+      "topics/cache#multiple-databases",
+      "topics/db/multi-db#using-other-management-commands",
+      "topics/db/multi-db#hints",
+      "topics/db/multi-db#an-example",
+      "intro/tutorial01#write-your-first-view",
+      "topics/migrations#version-control",
+      "intro/tutorial02#activating-models",
+      "topics/db/multi-db#using-routers"
+    ],
+    "dj-0048": [
+      "faq/install#what-python-version-can-i-use-with-django",
+      "intro/tutorial01",
+      "faq/install#what-are-djangos-prerequisites",
+      "faq/install#what-python-version-should-i-use-with-django",
+      "ref/checks#models",
+      "ref/models/database-functions#uuid7",
+      "howto/upgrade-version#resolving-deprecation-warnings",
+      "topics/migrations#supporting-multiple-django-versions",
+      "howto/windows",
+      "howto/deployment/wsgi/modwsgi"
+    ],
+    "dj-0049": [
+      "howto/static-files/deployment#serving-the-site-and-your-static-files-from-the-same-server",
+      "howto/static-files/deployment#serving-static-files-from-a-dedicated-server",
+      "howto/static-files/index#serving-static-files-during-development",
+      "howto/static-files/index#deployment",
+      "howto/static-files/deployment#having-your-django-application-serve-static-files",
+      "howto/static-files/index#serving-files-uploaded-by-a-user-during-development",
+      "howto/static-files/deployment#serving-static-files-in-production",
+      "ref/contrib/staticfiles#static-file-development-view",
+      "howto/static-files/deployment#serving-static-files-from-a-cloud-service-or-cdn",
+      "howto/static-files/index#configuring-static-files"
+    ],
+    "dj-0050": [
+      "ref/contrib/humanize#intword",
+      "ref/contrib/admin/index#custom-template-options",
+      "howto/custom-template-backend#origin-api-and-3rd-party-integration",
+      "howto/outputting-csv#using-the-template-system",
+      "topics/i18n/translation#get-language-info-list",
+      "ref/templates/api#configuring-an-engine",
+      "ref/templates/builtins#regroup",
+      "ref/templates/language#tags",
+      "ref/templates/language#filters",
+      "howto/custom-template-tags#inclusion-tags"
+    ],
+    "dj-0051": [
+      "topics/db/queries#kt-expressions",
+      "topics/db/queries#storing-and-querying-for-none",
+      "ref/models/fields#jsonfield",
+      "topics/db/queries#contains",
+      "ref/forms/fields#jsonfield",
+      "topics/db/queries#contained-by",
+      "topics/db/queries#key-index-and-path-transforms",
+      "ref/models/querysets#values",
+      "ref/models/querysets#bulk-create",
+      "ref/models/querysets#values-list"
+    ],
+    "dj-0052": [
+      "ref/contrib/admin/javascript#inline-form-events",
+      "ref/contrib/admin/index#modeladmin-options",
+      "faq/admin#how-can-i-customize-the-functionality-of-the-admin-interface",
+      "ref/contrib/admin/index#jquery",
+      "ref/contrib/flatpages#via-the-python-api",
+      "ref/contrib/admin/index#modeladmin-asset-definitions",
+      "topics/forms/media",
+      "topics/auth/default#permissions-and-authorization",
+      "ref/contrib/admin/index#adding-custom-validation-to-the-admin",
+      "intro/tutorial02#explore-the-free-admin-functionality"
+    ],
+    "dj-0053": [
+      "ref/models/querysets#explain",
+      "topics/serialization#serialization-formats",
+      "howto/initial-data#provide-data-with-fixtures",
+      "topics/serialization#yaml",
+      "topics/signing#using-the-salt-argument",
+      "ref/django-admin#test-runner-options",
+      "faq/models#how-do-i-add-database-specific-options-to-my-create-table-statements-such-as-specifying-myisam-as-the-table-type",
+      "ref/models/database-functions#nthvalue",
+      "ref/databases#connecting-to-the-database",
+      "topics/http/sessions#clearing-the-session-store"
+    ],
+    "dj-0054": [
+      "faq/install#what-are-djangos-prerequisites",
+      "topics/testing/tools#fixture-loading",
+      "faq/troubleshooting#macos-permissions",
+      "topics/install#get-your-database-running",
+      "topics/db/multi-db#using-routers",
+      "intro/install",
+      "ref/contrib/gis/install/postgis",
+      "topics/cache#redis",
+      "ref/contrib/admin/admindocs#overview",
+      "topics/async#handling-disconnects"
+    ],
+    "dj-0055": [
+      "ref/request-response#serializing-non-dictionary-objects",
+      "ref/request-response#jsonresponse-objects",
+      "topics/class-based-views/mixins#more-than-just-html",
+      "ref/request-response#changing-the-default-json-encoder",
+      "topics/tasks#enqueueing-tasks",
+      "topics/class-based-views/generic-editing#content-negotiation-example",
+      "topics/serialization#json",
+      "ref/models/fields#jsonfield",
+      "topics/tasks#errors",
+      "ref/models/database-functions#jsonarray"
+    ],
+    "dj-0056": [
+      "ref/views#the-404-page-not-found-view",
+      "ref/class-based-views/mixins-multiple-object#multipleobjectmixin",
+      "topics/http/views#the-http404-exception",
+      "ref/contrib/flatpages#using-the-middleware",
+      "faq/usage#how-do-i-make-a-variable-available-to-all-my-templates",
+      "howto/csrf#handling-rejected-requests",
+      "howto/error-reporting#404-errors",
+      "topics/http/views",
+      "intro/tutorial03#write-views-that-actually-do-something",
+      "intro/tutorial05#the-django-test-client"
+    ]
+  },
+  "environment": {
+    "python": "3.12.3",
+    "machine": "x86_64",
+    "system": "Linux"
+  },
+  "timestamp": "2026-12-04T00:50:50+00:00"
+}
